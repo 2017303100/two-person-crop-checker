@@ -32,3 +32,5 @@ input[type=range]{width:100%;accent-color:#246244}
 footer{border-top:1px solid #bdc4b7;margin-top:32px;padding-top:14px}
 :focus-visible{outline:3px solid #087c80;outline-offset:3px}
 @media(max-width:650px){main{padding:20px 14px}.panels{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.panels h2{font-size:.9rem}#preview{height:clamp(150px,40vw,240px)}.inputs{align-items:start}.inputs label:first-child{width:100%}.inputs button{align-self:end}.adjust{display:grid}.adjust>div:last-child{min-width:0;max-width:none}}
+
+.example{max-width:46rem;margin:2rem 0}.example h2{font-size:1.4rem}.example p{margin:.8rem 0}.example table{width:100%;border-collapse:collapse;margin:1rem 0}.example caption{text-align:left;font-weight:650;margin-bottom:.45rem}.example th,.example td{text-align:left;border-bottom:1px solid #bbc8bd;padding:.45rem .35rem;vertical-align:top}.example thead{background:#e7eddf}
