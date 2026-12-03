@@ -17,7 +17,8 @@
 <main>
 <header><a class="brand" href="https://aiswaplab.com/">AISwapLab</a>
 <h1>Will both people fit?</h1>
-<p>Mark each face on a paused frame. See what a vertical or square crop would keep before you cut the shot.</p></header>
+<p>Mark each face on a paused frame. See what a vertical or square crop would keep before you cut the shot.</p>
+<p><a href="#cast">Want to replace just one of the two people?</a></p></header>
 <section class="inputs" aria-label="Source and crop controls">
 <label>Open a local photo or video <input id="file" type="file" accept="image/*,video/*"></label>
 <label>Frame shape <select id="shape"><option value="9/16">9:16 · Vertical</option><option value="4/5">4:5 · Portrait</option><option value="1/1">1:1 · Square</option><option value="16/9">16:9 · Landscape</option></select></label>
@@ -34,7 +35,16 @@
 <p class="small">Tap the source image to place A, then B. For video, mark a fresh pair after each seek. The marks describe one frame.</p></div>
 <div><label>Crop position <input id="position" type="range" min="0" max="100" step="any" value="50"></label><span id="axis" class="small"></span></div></section>
 <section class="outcome" aria-live="polite"><strong id="status"></strong><p id="detail"></p></section>
-<div class="buttons"><button id="download" type="button">Save frame check as PNG</button><a class="action" id="studioLink" href="https://aiswaplab.com/create?template=studio">Open the two-person studio sample →</a></div>
+<button id="download" type="button">Save frame check as PNG</button>
+<section class="example" id="cast" aria-labelledby="cast-title">
+<h2 id="cast-title">How do I replace one dancer and keep the other?</h2>
+<p>Start with the wide shot so you can identify both dancers. In the AISwapLab sample, select only Person A and leave Person B unselected. Choose the text option and try “teal jacket, white sneakers” or use a reference photo you have permission to use.</p>
+<p>Review the two assignments and the credit quote before generating. The sample opens separately. Your local file stays here.</p>
+<div class="buttons">
+<a class="action" id="studioLink" href="https://aiswaplab.com/create?template=studio" target="_blank" rel="noopener">Try one replacement on the sample ↗</a>
+<a href="https://youtu.be/o7jXktDDZX4">Watch the 33-second walkthrough</a>
+</div>
+</section>
 <section class="example" aria-labelledby="example-title">
 <h2 id="example-title">Can you crop a two-person dance for Shorts and keep both faces?</h2>
 <p>In the sample above, pause at 0.2 seconds. The original is 1280 × 720 pixels. At full height, a 9:16 crop is 405 pixels wide. The two face centers are about 579 pixels apart. Moving that crop left or right can keep one center, but the other will fall outside.</p>
