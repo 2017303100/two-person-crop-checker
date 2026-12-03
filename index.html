@@ -35,6 +35,20 @@
 <div><label>Crop position <input id="position" type="range" min="0" max="100" step="any" value="50"></label><span id="axis" class="small"></span></div></section>
 <section class="outcome" aria-live="polite"><strong id="status"></strong><p id="detail"></p></section>
 <div class="buttons"><button id="download" type="button">Save frame check as PNG</button><a class="action" id="studioLink" href="https://aiswaplab.com/create?template=studio">Open the two-person studio sample →</a></div>
+<section class="example" aria-labelledby="example-title">
+<h2 id="example-title">Can you crop a two-person dance for Shorts and keep both faces?</h2>
+<p>In the sample above, pause at 0.2 seconds. The original is 1280 × 720 pixels. At full height, a 9:16 crop is 405 pixels wide. The two face centers are about 579 pixels apart. Moving that crop left or right can keep one center, but the other will fall outside.</p>
+<table><caption>What stays in the centered crop of this frame</caption>
+<thead><tr><th scope="col">Frame shape</th><th scope="col">Pixels kept</th><th scope="col">Face centers inside</th></tr></thead>
+<tbody>
+<tr><th scope="row">9:16 vertical</th><td>405 × 720</td><td>0 of 2</td></tr>
+<tr><th scope="row">4:5 portrait</th><td>576 × 720</td><td>1 of 2</td></tr>
+<tr><th scope="row">1:1 square</th><td>720 × 720</td><td>2 of 2</td></tr>
+<tr><th scope="row">16:9 landscape</th><td>1280 × 720</td><td>2 of 2</td></tr>
+</tbody></table>
+<p>If your final video must be 9:16, fit the complete horizontal shot inside the vertical frame and use the extra space for a second angle or captions. When you need to fill the frame with a single dancer, make that an intentional cut. Repeat the check at the moment the dancers move farthest apart.</p>
+<p><a href="https://www.youtube.com/shorts/ZdRurgCXb8I">Watch the 21-second original and edited framing comparison.</a></p>
+</section>
 <footer><p>This checker is free. Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
 <p>When you follow the studio link, it can identify the social platform that referred you to this page. File names and frame data stay on your device. <a href="https://github.com/2017303100/two-person-crop-checker">View the source and use it offline.</a></p>
 <p>Created by the AISwapLab team. The sample is an annotated frame from <a href="https://www.pexels.com/video/a-couple-dancing-at-home-7554452/">Kampus Production’s dance clip on Pexels</a>.</p></footer>
