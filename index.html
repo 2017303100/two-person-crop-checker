@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Check whether two people can fit in a vertical, square, or portrait crop. Mark two points on a paused frame, try the crop and save your framing notes locally.">
+<title>Two-person video crop checker · AISwapLab</title>
+<link href="layout.css" rel="stylesheet">
+</head>
+<body>
+<main>
+<header><a class="brand" href="https://aiswaplab.com/">AISwapLab</a>
+<h1>Will both people fit?</h1>
+<p>Mark each face on a paused frame. See what a vertical or square crop would keep before you cut the shot.</p></header>
+<section class="inputs" aria-label="Source and crop controls">
+<label>Open a local photo or video <input id="file" type="file" accept="image/*,video/*"></label>
+<label>Frame shape <select id="shape"><option value="9/16">9:16 · Vertical</option><option value="4/5">4:5 · Portrait</option><option value="1/1">1:1 · Square</option><option value="16/9">16:9 · Landscape</option></select></label>
+<button id="demo" type="button">Use sample again</button>
+</section>
+<p class="small" id="source">Loading the sample…</p>
+<div class="panels">
+<section><h2>Source frame</h2><canvas id="original" tabindex="0" aria-label="Source frame. Click to place the selected marker, or use the arrow keys. Enter switches marker."></canvas></section>
+<section><h2>Crop preview</h2><canvas id="preview" aria-label="Preview of the selected crop"></canvas></section>
+</div>
+<div id="videoControls" hidden><label>Video position <input id="time" type="range" min="0" max="1" step="0.01" value="0"><output id="stamp" for="time"></output></label></div>
+<section class="adjust"><div><h2>Mark the two people</h2>
+<div class="buttons"><button id="pickA" type="button" aria-pressed="true">Mark A</button><button id="pickB" type="button" aria-pressed="false">Mark B</button><button id="fit" type="button">Fit both markers</button></div>
+<p class="small">Tap the source image to place A, then B. For video, mark a fresh pair after each seek. The marks describe one frame.</p></div>
+<div><label>Crop position <input id="position" type="range" min="0" max="100" step="any" value="50"></label><span id="axis" class="small"></span></div></section>
+<section class="outcome" aria-live="polite"><strong id="status"></strong><p id="detail"></p></section>
+<div class="buttons"><button id="download" type="button">Save frame check as PNG</button><a class="action" href="https://aiswaplab.com/create?template=studio">Open the two-person studio sample →</a></div>
+<footer><p>Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
+<p>Created by the AISwapLab team. The sample is an annotated frame from <a href="https://www.pexels.com/video/a-couple-dancing-at-home-7554452/">Kampus Production’s dance clip on Pexels</a>.</p></footer>
+</main><img id="image" alt="" hidden><video id="video" playsinline muted preload="auto" hidden></video>
+<script src="checker.js" defer></script>
+</body></html>
