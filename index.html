@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Check whether two people can fit in a vertical, square, or portrait crop. Mark two points on a paused frame, try the crop and save your framing notes locally.">
 <title>Two-person video crop checker · AISwapLab</title>
+<link rel="canonical" href="https://2017303100.github.io/two-person-crop-checker/">
+<meta property="og:title" content="Will both people fit? A free two-person video crop checker">
+<meta property="og:description" content="Mark two faces on the sample or a local frame. Preview the vertical crop and save the comparison.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://2017303100.github.io/two-person-crop-checker/framing-example.jpg">
+<meta property="og:image:alt" content="The two dancers in a wide frame disappear in a centered vertical crop.">
 <link href="layout.css" rel="stylesheet">
 </head>
 <body>
@@ -28,8 +34,9 @@
 <p class="small">Tap the source image to place A, then B. For video, mark a fresh pair after each seek. The marks describe one frame.</p></div>
 <div><label>Crop position <input id="position" type="range" min="0" max="100" step="any" value="50"></label><span id="axis" class="small"></span></div></section>
 <section class="outcome" aria-live="polite"><strong id="status"></strong><p id="detail"></p></section>
-<div class="buttons"><button id="download" type="button">Save frame check as PNG</button><a class="action" href="https://aiswaplab.com/create?template=studio">Open the two-person studio sample →</a></div>
-<footer><p>Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
+<div class="buttons"><button id="download" type="button">Save frame check as PNG</button><a class="action" id="studioLink" href="https://aiswaplab.com/create?template=studio">Open the two-person studio sample →</a></div>
+<footer><p>This checker is free. Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
+<p>When you follow the studio link, it can identify the social platform that referred you to this page. File names and frame data stay on your device. <a href="https://github.com/2017303100/two-person-crop-checker">View the source and use it offline.</a></p>
 <p>Created by the AISwapLab team. The sample is an annotated frame from <a href="https://www.pexels.com/video/a-couple-dancing-at-home-7554452/">Kampus Production’s dance clip on Pexels</a>.</p></footer>
 </main><img id="image" alt="" hidden><video id="video" playsinline muted preload="auto" hidden></video>
 <script src="checker.js" defer></script>

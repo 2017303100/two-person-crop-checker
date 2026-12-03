@@ -128,4 +128,22 @@ byId("download").onclick=()=>{
   d.font="16px sans-serif";d.fillText(isSample?"AISwapLab · Sample footage by Kampus Production / Pexels 7554452":"AISwapLab · Local frame check",36,794);
   sheet.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="two-person-frame-check.png";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png");
 };
+function labelStudioReferral(referrer) {
+  if (!referrer) return;
+  let domain;
+  try { domain = new URL(referrer).hostname.toLowerCase(); } catch { return; }
+  const knownDomains = [
+    ["quora.com", "quora"], ["linkedin.com", "linkedin"], ["lnkd.in", "linkedin"],
+    ["youtube.com", "youtube"], ["youtu.be", "youtube"], ["blogspot.com", "blogger"],
+  ];
+  const match = knownDomains.find(([host]) => domain === host || domain.endsWith("." + host));
+  const link = byId("studioLink");
+  if (!match || !link) return;
+  const url = new URL(link.href);
+  url.searchParams.set("utm_source", match[1]);
+  url.searchParams.set("utm_medium", "framing_checker");
+  url.searchParams.set("utm_campaign", "studio2");
+  link.href = url.href;
+}
+labelStudioReferral(document.referrer);
 load(null);

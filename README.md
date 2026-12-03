@@ -1,6 +1,6 @@
 # Two-person video crop checker
 
-Can two people fit inside one 9:16 crop? Open the checker, mark a point on each face and drag the crop between them. The preview and pixel dimensions update as you move. You can also use 4:5, square or landscape framing and save the annotated result as a PNG.
+Can two people fit inside one 9:16 crop? [Open the free checker](https://2017303100.github.io/two-person-crop-checker/), mark a point on each face and drag the crop between them. The preview and pixel dimensions update as you move. You can also use 4:5, square or landscape framing and save the annotated result as a PNG.
 
 The included 1280 × 720 frame shows the dancers at 0.2 seconds. A full-height 9:16 crop has a width of 405 pixels. At the center position it misses both marked faces. A marker represents a point, so a successful fit still needs a check of hair, hands and shoulders.
 
