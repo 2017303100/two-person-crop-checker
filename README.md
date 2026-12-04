@@ -38,3 +38,6 @@ The AISwapLab team made this checker. The sample frame is from [Kampus Productio
 ### When two people trade places
 
 [Try the crossing planner](https://2017303100.github.io/two-person-crop-checker/crossing.html). Mark the last clear view, the overlap and the first clear view after it. Save a text sheet with positions and identifying details. Practice on the diagram or review a local video. No upload or automatic identity detection.
+
+
+[Ten shot checks for editors](https://2017303100.github.io/two-person-crop-checker/checks.html) · Search by symptom, copy a checklist and send a deep link to the person reviewing your edit. [Diagnose drift](https://2017303100.github.io/two-person-crop-checker/checks.html#check-12) or [check a missed entrance](https://2017303100.github.io/two-person-crop-checker/checks.html#check-132).
