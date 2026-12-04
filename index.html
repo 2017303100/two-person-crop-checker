@@ -18,7 +18,7 @@
 <header><a class="brand" href="https://aiswaplab.com/">AISwapLab</a>
 <h1>Will both people fit?</h1>
 <p>Mark each face on a paused frame. See what a vertical or square crop would keep before you cut the shot.</p>
-<p><a href="#cast">Want to replace just one of the two people?</a></p></header>
+<p><a href="#cast">Want to replace just one of the two people?</a> · <a href="#duet-zh" lang="zh-Hans">中文操作示例</a></p></header>
 <section class="inputs" aria-label="Source and crop controls">
 <label>Open a local photo or video <input id="file" type="file" accept="image/*,video/*"></label>
 <label>Frame shape <select id="shape"><option value="9/16">9:16 · Vertical</option><option value="4/5">4:5 · Portrait</option><option value="1/1">1:1 · Square</option><option value="16/9">16:9 · Landscape</option></select></label>
@@ -58,6 +58,13 @@
 </tbody></table>
 <p>If your final video must be 9:16, fit the complete horizontal shot inside the vertical frame and use the extra space for a second angle or captions. When you need to fill the frame with a single dancer, make that an intentional cut. Repeat the check at the moment the dancers move farthest apart.</p>
 <p><a href="https://www.youtube.com/shorts/ZdRurgCXb8I">Watch the 21-second original and edited framing comparison.</a></p>
+</section>
+<section class="example" lang="zh-Hans" id="duet-zh" aria-labelledby="duet-heading">
+<h2 id="duet-heading">双人舞横屏转竖屏，怎么保住两个人？</h2>
+<p>先选两人相距最远的一帧。点击 Mark A，在两人的脸上各点一次，再选 9:16。如果 Fit both markers 可用，点击它让裁切框同时容纳两个标记，接着检查发梢、手肘和鞋尖。</p>
+<p>示例里两人脸部中心横向相距约 579 像素，保留 720 像素高度时，竖屏只能留下 405 像素宽。此时换成 1:1 即可保住两个标记。如果必须交付 9:16，可以把整幅横片缩进竖屏画布，用剩余空间放字幕或上下对照。</p>
+<p>只想替换一个人？先用完整横片<a href="#cast">查看选人步骤</a>，等换角后再裁切。在两人交叉前、遮挡时和分开后各停一次，对比服装、动作和站位。<a href="https://aiswaplab.com/examples?utm_source=github&amp;utm_medium=framing_checker&amp;utm_campaign=duet_dec04">查看 AISwapLab 原片和生成结果</a>。</p>
+<p><a href="https://www.bilibili.com/opus/1277922082509815817">在哔哩哔哩看裁切示意图</a> · <a href="#original">返回原始画面</a></p>
 </section>
 <footer><p>This checker is free. Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
 <p>The studio link can carry the referring platform. If an app hides the referrer, a campaign label on the link you opened can supply that platform instead. File names and frame data stay on your device. <a href="https://github.com/2017303100/two-person-crop-checker">View the source and use it offline.</a></p>
