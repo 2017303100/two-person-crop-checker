@@ -33,3 +33,8 @@ For your own shot, multiply the frame height by the target width-to-height ratio
 Open `index.html` in a current desktop browser, or serve this directory with any static HTTP server. No libraries, account, external scripts or file upload service are needed.
 
 The AISwapLab team made this checker. The sample frame is from [Kampus Production’s Pexels dance video](https://www.pexels.com/video/a-couple-dancing-at-home-7554452/). You can also [open the two-person casting sample](https://aiswaplab.com/create?template=studio&utm_source=github&utm_medium=readme&utm_campaign=duet_dec04) to try selecting people in an actual editing workflow.
+
+
+### When two people trade places
+
+[Try the crossing planner](https://2017303100.github.io/two-person-crop-checker/crossing.html). Mark the last clear view, the overlap and the first clear view after it. Save a text sheet with positions and identifying details. Practice on the diagram or review a local video. No upload or automatic identity detection.
