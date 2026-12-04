@@ -41,3 +41,6 @@ The AISwapLab team made this checker. The sample frame is from [Kampus Productio
 
 
 [Ten shot checks for editors](https://2017303100.github.io/two-person-crop-checker/checks.html) · Search by symptom, copy a checklist and send a deep link to the person reviewing your edit. [Diagnose drift](https://2017303100.github.io/two-person-crop-checker/checks.html#check-12) or [check a missed entrance](https://2017303100.github.io/two-person-crop-checker/checks.html#check-132).
+
+
+[Find a guide by symptom](https://2017303100.github.io/two-person-crop-checker/finder.html) · Browse portrait choices, duet entrances, occlusion, export, sync and publication rights. The guide finder searches locally and links to AISwapLab for the full article.
