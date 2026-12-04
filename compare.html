@@ -1,11 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Compare two videos at the same timestamp · AISwapLab</title>
+<title>Compare Two Videos &amp; Convert Frames to Milliseconds | AISwapLab</title>
 <meta name="description" content="Scrub two videos together, offset a late start, wipe between frames and download timestamped review notes. Free, no account or file upload.">
 <link rel="canonical" href="https://2017303100.github.io/two-person-crop-checker/compare.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://2017303100.github.io/two-person-crop-checker/compare.html">
+<meta property="og:title" content="Compare two videos and check sync | AISwapLab">
+<meta property="og:description" content="See the same gesture side by side. Convert a frame gap to milliseconds and preview an offset without uploading files.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AISwapLab Video Compare","url":"https://2017303100.github.io/two-person-crop-checker/compare.html","operatingSystem":"Web browser","applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"featureList":["Compare local videos","Convert frame offsets to milliseconds","Export timestamped notes"]}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101311;color:#f4f6ed;font:16px/1.5 system-ui,sans-serif}main{max-width:1160px;margin:auto;padding:22px clamp(15px,4vw,54px)}nav,.bar,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}nav{padding-bottom:16px;border-bottom:1px solid #41463f}a,output{color:#d6fb89}h1{font-size:clamp(30px,5vw,58px);letter-spacing:-.05em;line-height:1.06;margin:32px 0 12px}p{color:#bbc3b6;margin:8px 0 18px}button,input,select,.load{font:inherit;border:1px solid #52584e;border-radius:7px;background:#222722;color:inherit;padding:9px 12px;max-width:100%}button,.load,select{cursor:pointer}button:hover,.load:hover{border-color:#cfef94}button:disabled{opacity:.45;cursor:default}.lime{color:#151914;background:#d6fb89;font-weight:650}input{accent-color:#d6fb89}input[type=range]{width:100%;padding:0}input[type=number]{width:93px}.pair,#stage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.load{position:relative;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.load:focus-within{outline:2px solid #d6fb89}.load input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.load b{color:#d6fb89;margin-right:8px}#stage{margin:12px 0;position:relative}video{display:block;aspect-ratio:16/9;background:#050605;width:100%;object-fit:contain}#stage.wipe{display:block;max-width:810px;margin:12px auto}#stage.wipe video+video{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}#stage.wipe:after{content:"";position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#d6fb89;pointer-events:none}fieldset{border:0;padding:0;margin:0;min-width:0}.bar{margin:12px 0}#notes{padding-left:22px;overflow-wrap:anywhere}#note{flex:1;min-width:140px}footer{border-top:1px solid #41463f;margin-top:24px;padding:18px 0}output{font:600 15px monospace}small{color:#bac2b5}@media(max-width:580px){#stage:not(.wipe){grid-template-columns:1fr}button,select,.load{font-size:14px}.bar{gap:8px}}
-</style></head>
+#sync{border-top:1px solid #41463f;margin-top:24px;padding:16px 0}#sync p{max-width:78ch}#gap{width:110px}summary{cursor:pointer;color:#d6fb89;padding:10px 0}#sync h2{margin:6px 0}#sync h3{margin:22px 0 0}#sync details{border-top:1px solid #333d36}#delay{font-size:20px}#sync .bar{justify-content:flex-start;gap:18px}</style></head>
 <body><main><nav><strong>AISwapLab / Edit checks</strong><a href="https://2017303100.github.io/two-person-crop-checker/">Two-person crop checker ↗</a></nav>
 <h1>Compare two videos</h1><p>Find the first frame where a face, gesture or background changes. Your files stay in this tab. No account needed.</p>
 <div class="bar"><button id="demo" class="lime">Try a real swap example</button><small id="status" role="status">Or choose two videos from your device.</small></div>
@@ -20,10 +25,37 @@
 <p>Match the same gesture in both clips. If B starts the gesture 0.2 seconds later, set +200 ms. Steps advance by 1 ÷ selected fps. Browser seeking can vary by codec.</p>
 <div class="bar"><input id="note" maxlength="300" placeholder="e.g. Check left hand at the turn" aria-label="Review note"><button id="add">Mark timestamp</button><button id="save" disabled>Save notes (.txt)</button></div>
 <ol id="notes"></ol></fieldset>
+<section id="sync"><h2>Frames to milliseconds</h2>
+<p>How far apart are the same two moments? Count the gap at the frame rate of your editing timeline. Enter a negative number if the gesture happens earlier in B.</p>
+<div class="bar"><label>Frame gap <input id="gap" type="number" step="1" min="-999999" max="999999" value="6"></label>
+<label>Timeline fps <select id="rate"><option>23.976</option><option>24</option><option>25</option><option>29.97</option><option selected>30</option><option>50</option><option>59.94</option><option>60</option></select></label>
+<output id="delay" for="gap rate">+200 ms</output><button type="button" id="apply" disabled>Apply to video B</button></div>
+<small id="hint">Choose both clips above to apply the offset. The calculator works without files.</small>
+<h3>Is it a late start or timing drift?</h3>
+<p>At 30 fps, a hand clap at frame 30 in A and frame 36 in B needs a +200 ms offset. Check a second gesture near the end. If the same offset aligns both, a start-time difference may explain the gap. If the gap grows, check export speed and cuts before judging the swap.</p>
+<details><summary>How many frames is 0.2 seconds?</summary><p>Five at 25 fps, six at 30 fps, twelve at 60 fps. At 24 fps it is 4.8 frames. Enter 200 directly in B offset to keep the exact time. The comparison seeks by time and does not re-encode either file.</p></details>
+<details lang="zh-CN"><summary>中文教程 · 如何对齐两个视频中的同一动作？</summary><p>先选原片 A 和结果 B，找到第一次拍手。若原片在第 30 帧拍手，结果在第 36 帧拍手，时间线为每秒 30 帧，填入 6 并选择 30，点击 Apply to video B。此时 A 的 1.000 秒对应 B 的 1.200 秒。如果 B 提前拍手，填负数。再检查片尾动作，确认时间差是否固定。</p></details>
+<p><a href="https://www.youtube.com/shorts/SJKZWngQIyw">Watch the 15-second timing demonstration ↗</a></p></section>
 <footer><a href="https://aiswaplab.com/examples?utm_source=github&utm_medium=tool&utm_campaign=video_compare">See more original and recast clips ↗</a><a href="https://aiswaplab.com/create?utm_source=github&utm_medium=tool&utm_campaign=video_compare">Try character swap ↗</a></footer>
 <small>Built by AISwapLab. <a href="https://github.com/2017303100/two-person-crop-checker/blob/main/compare.html">Source · MIT (this tool’s code only)</a>. Only the example loads video from aiswaplab.com. Local selections and notes are cleared on reload. Use footage you have permission to edit.</small>
 </main><script>
 const $=id=>document.getElementById(id),videos=[...document.querySelectorAll('video')],inputs=[...document.querySelectorAll('.load input')],urls=['',''],ready=[false,false],timeline=$('time');
+function offsetMs(gap,rate){
+ const ntsc={'23.976':24000,'29.97':30000,'59.94':60000};
+ return Math.sign(gap)*Math.round(Math.abs(gap)*1000*(ntsc[rate]?1001/ntsc[rate]:1/Number(rate)));
+}
+function convertGap(){
+ const n=$('gap').valueAsNumber,ok=Number.isInteger(n)&&Math.abs(n)<=999999;
+ const ms=ok?offsetMs(n,$('rate').value):0;
+ $('delay').textContent=ok?(ms>0?'+':'')+ms+' ms':'Enter a whole frame count';
+ $('apply').disabled=!ok||$('panel').disabled;
+ $('hint').textContent=$('panel').disabled?'Choose both clips above to apply the offset. The calculator works without files.':'Offsets are rounded to the nearest millisecond. Apply changes the preview only.';
+ return ms;
+}
+$('gap').oninput=convertGap;$('rate').onchange=convertGap;
+$('apply').onclick=()=>{if($('apply').disabled)return;$('offset').value=convertGap();bounds();$('stage').scrollIntoView({block:'center'})};
+new MutationObserver(convertGap).observe($('panel'),{attributes:true,attributeFilter:['disabled']});
+convertGap();
 function draw(){
  const t=Number(timeline.value),b=t+Number($('offset').value)/1000;
  videos[0].currentTime=t;videos[1].currentTime=b;
