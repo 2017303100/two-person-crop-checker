@@ -1,5 +1,7 @@
 # Two-person video crop checker
 
+[中文实操指南 · 双人换位后如何确认换对了人？](./duet-review.zh-CN.md)　走位记录、时间差换算、竖屏构图与短暂入镜检查。
+
 **New · [Compare two video files at matching timestamps](https://2017303100.github.io/two-person-crop-checker/compare.html)** — use the 1080p example or choose two local clips, correct a late start in milliseconds, inspect a split view and export timestamped notes. No sign-in or installation. Select the source frame rate for approximate steps. The browser may seek differently for variable frame rate files. The demo fetches two public clips from AISwapLab. Changing either clip clears the current notes, so save them first.
 
 Can two people fit inside one 9:16 crop? [Open the free checker](https://2017303100.github.io/two-person-crop-checker/), mark a point on each face and drag the crop between them. The preview and pixel dimensions update as you move. You can also use 4:5, square or landscape framing and save the annotated result as a PNG.
