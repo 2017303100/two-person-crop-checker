@@ -8,6 +8,19 @@ The included 1280 × 720 frame shows the dancers at 0.2 seconds. A full-height 9
 
 [![Source frame alongside a narrow crop that misses both dancers](framing-example.jpg)](https://2017303100.github.io/two-person-crop-checker/)
 
+## What should I check first?
+
+| What you see | Where to start | What to look for |
+| --- | --- | --- |
+| The wrong dancer changes after a crossing | [Mark three moments](https://2017303100.github.io/two-person-crop-checker/crossing.html) | Track a sleeve or shoe as the dancers switch sides. Record which dancer passes in front. |
+| The pose differs in a side-by-side comparison | [Compare at matching times](https://2017303100.github.io/two-person-crop-checker/compare.html) · [Watch the timing demo](https://www.youtube.com/shorts/SJKZWngQIyw) | At 30 fps, six extra frames at the start shift a gesture by 200 ms. Check a second gesture near the end. |
+| A clip looks fine on desktop but cuts someone off on mobile | [Try a 9:16 crop](https://2017303100.github.io/two-person-crop-checker/) | Test the widest pose as well as the first frame. |
+| A new render would cost credits | [Estimate the cost of a usable take](https://aiswaplab.com/tools/video-swap-cost-calculator?utm_source=directory&utm_medium=github&utm_campaign=studio2&utm_content=readme_cost) | Enter the duration and resolution. Compare one attempt with a second take before placing an order. |
+
+[Browse 118 editing questions](https://2017303100.github.io/two-person-crop-checker/finder.html) · [Review the two-person shot checklist](https://2017303100.github.io/two-person-crop-checker/checks.html) · [See how AISwapLab reviewed 22 test attempts](https://aiswaplab.com/research/character-swap-quality-tests?utm_source=directory&utm_medium=github&utm_campaign=studio2&utm_content=readme_tests)
+
+The browser checks are free. Generation on AISwapLab uses credits. The MIT license in [compare.html](./compare.html) covers that file alone. The other tools and demo media have separate rights.
+
 ## Can I fit two people into a vertical Short without cutting either off?
 
 On this frame, the two markers are about 579 pixels apart horizontally. Dragging a 405-pixel window can bring either person back, but it can never include both. Try changing the ratio before spending time on keyframes.
@@ -32,7 +45,7 @@ For your own shot, multiply the frame height by the target width-to-height ratio
 
 Open `index.html` in a current desktop browser, or serve this directory with any static HTTP server. No libraries, account, external scripts or file upload service are needed.
 
-The AISwapLab team made this checker. The sample frame is from [Kampus Production’s Pexels dance video](https://www.pexels.com/video/a-couple-dancing-at-home-7554452/). You can also [open the two-person casting sample](https://aiswaplab.com/create?template=studio&utm_source=github&utm_medium=readme&utm_campaign=duet_dec04) to try selecting people in an actual editing workflow.
+The AISwapLab team made this checker. The sample frame is from [Kampus Production’s Pexels dance video](https://www.pexels.com/video/a-couple-dancing-at-home-7554452/). You can also [open the two-person casting sample](https://aiswaplab.com/create?template=studio&utm_source=directory&utm_medium=github&utm_campaign=studio2&utm_content=readme_cast) to try selecting people in an actual editing workflow.
 
 
 ### When two people trade places
