@@ -63,12 +63,52 @@
 <h2 id="duet-heading">双人舞横屏转竖屏，怎么保住两个人？</h2>
 <p>先选两人相距最远的一帧。点击 Mark A，在两人的脸上各点一次，再选 9:16。如果 Fit both markers 可用，点击它让裁切框同时容纳两个标记，接着检查发梢、手肘和鞋尖。</p>
 <p>示例里两人脸部中心横向相距约 579 像素，保留 720 像素高度时，竖屏只能留下 405 像素宽。此时换成 1:1 即可保住两个标记。如果必须交付 9:16，可以把整幅横片缩进竖屏画布，用剩余空间放字幕或上下对照。</p>
-<p>只想替换一个人？先用完整横片<a href="#cast">查看选人步骤</a>，等换角后再裁切。在两人交叉前、遮挡时和分开后各停一次，对比服装、动作和站位。<a href="https://aiswaplab.com/examples?utm_source=github&amp;utm_medium=framing_checker&amp;utm_campaign=duet_dec04">查看 AISwapLab 原片和生成结果</a>。</p>
+<p>只想替换一个人？先用完整横片<a href="#cast">查看选人步骤</a>，等换角后再裁切。在两人交叉前、遮挡时和分开后各停一次，对比服装、动作和站位。<a href="https://aiswaplab.com/examples?utm_source=directory&amp;utm_medium=github_pages&amp;utm_campaign=studio2&amp;utm_content=framing">查看 AISwapLab 原片和生成结果</a>。</p>
 <p><a href="https://www.bilibili.com/opus/1277922082509815817">在哔哩哔哩看裁切示意图</a> · <a href="#original">返回原始画面</a></p>
 </section>
-<footer><p><a href="./finder.html">Find a guide by shot problem →</a> Browse ten topics from casting to export.</p><p><a href="./checks.html">Troubleshoot the shot →</a> Ten checklists for framing, timing and overlapping people.</p><p><a href="./crossing.html">Track two people through a crossing →</a> Save a before, overlap and after checklist.</p><p><a href="./compare.html">Compare your original and edited videos →</a> Check the same moment in both clips and save notes. <span lang="zh">双视频同步对比，标记需要复查的时间点。</span></p><p>This checker is free. Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
+<footer><p><a href="./finder.html">Find a guide by shot problem →</a> Browse 118 questions on casting, export and Shorts analytics.</p><p><a href="./checks.html">Troubleshoot the shot →</a> Ten checklists for framing, timing and overlapping people.</p><p><a href="./crossing.html">Track two people through a crossing →</a> Save a before, overlap and after checklist.</p><p><a href="./compare.html">Compare your original and edited videos →</a> Check the same moment in both clips and save notes. <span lang="zh">双视频同步对比，标记需要复查的时间点。</span></p><p>This checker is free. Files you choose stay in this browser. The checker measures two points. Check hair, hands and movement separately before delivery.</p>
 <p>The studio link can carry the referring platform. If an app hides the referrer, a campaign label on the link you opened can supply that platform instead. File names and frame data stay on your device. <a href="https://github.com/2017303100/two-person-crop-checker">View the source and use it offline.</a></p>
 <p>Created by the AISwapLab team. The sample is an annotated frame from <a href="https://www.pexels.com/video/a-couple-dancing-at-home-7554452/">Kampus Production’s dance clip on Pexels</a>.</p></footer>
 </main><img id="image" alt="" hidden><video id="video" playsinline muted preload="auto" hidden></video>
 <script src="checker.js" defer></script>
+<script>
+(() => {
+const referralDomains = [
+  ["bilibili.com", "bilibili"], ["b23.tv", "bilibili"], ["quora.com", "quora"], ["linkedin.com", "linkedin"], ["lnkd.in", "linkedin"],
+  ["youtube.com", "youtube"], ["youtu.be", "youtube"], ["blogspot.com", "blogger"],
+];
+
+function studioSource(referrer, landing) {
+  if (referrer) {
+    try {
+      const origin = new URL(referrer);
+      if (origin.protocol !== "https:" && origin.protocol !== "http:") return "";
+      const domain = origin.hostname.toLowerCase();
+      const match = referralDomains.find(([host]) => domain === host || domain.endsWith("." + host));
+      return match ? match[1] : "";
+    } catch {
+      return "";
+    }
+  }
+  const tag = landing.searchParams.get("utm_source");
+  const campaign = landing.searchParams.get("utm_campaign");
+  return campaign === "studio2" && referralDomains.some(([, source]) => source === tag) ? tag : "";
+}
+
+if (location.origin !== 'https://2017303100.github.io') return;
+const viaCompanion = document.referrer.startsWith(location.origin + '/two-person-crop-checker/');
+const source = studioSource(viaCompanion ? '' : document.referrer, new URL(location.href));
+if (!source) return;
+for (const link of document.querySelectorAll('a[href]')) {
+  const url = new URL(link.href);
+  const official = url.origin === 'https://aiswaplab.com';
+  const companion = url.origin === location.origin && url.pathname.startsWith('/two-person-crop-checker/') && !url.hash.startsWith('#top');
+  if (!official && !companion) continue;
+  if (url.pathname === location.pathname && url.origin === location.origin) continue;
+  url.searchParams.set('utm_source', source);
+  url.searchParams.set('utm_campaign', 'studio2');
+  link.href = url.href;
+}
+})();
+</script>
 </body></html>
