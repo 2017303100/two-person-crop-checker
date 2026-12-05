@@ -10,7 +10,13 @@
 <style>
 *{box-sizing:border-box}body{background:#101512;color:#f5f4ec;margin:0;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:24px clamp(16px,4vw,50px)}nav,footer,.tools{display:flex;align-items:center;flex-wrap:wrap;gap:16px;justify-content:space-between}nav,footer{padding:14px 0;border-block:1px solid #38413e}h1{font-size:clamp(34px,5.1vw,65px);max-width:19ch;letter-spacing:-.05em;line-height:1.03;margin:36px 0 18px}h2{font-size:21px;margin:0 0 10px}p{max-width:73ch;margin:12px 0 22px;color:#cad2ca}a,output,.green{color:#d3fb87}button,input,select,.file{background:#212924;color:inherit;border:1px solid #4d574f;font:inherit;border-radius:7px;padding:10px 12px;min-width:0;max-width:100%}button,select,.file,summary{cursor:pointer}.primary,.file{font-weight:650;color:#14201a;background:#d3fb87;border-color:transparent}.file{position:relative;overflow:hidden}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.file:focus-within{outline:2px solid white;outline-offset:3px}button:hover{border-color:#d3fb87}section{margin:24px 0}article{min-width:0}#view{background:#18221f;border:1px solid #35403a;border-radius:12px;margin:15px 0;overflow:hidden}svg,video{display:block;width:100%;max-height:410px}video{background:black;object-fit:contain}svg text{font:700 26px system-ui,sans-serif;text-anchor:middle}svg .tiny{font:15px monospace;letter-spacing:2px;fill:#ccd4d1}#seek{width:100%;accent-color:#d3fb87}#rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}article{border-top:2px solid #81a293;padding-top:12px}article input,article select,article button{display:block;width:100%;margin:6px 0 14px}label{font-size:14px}small{color:#b6c8bc}output{font:16px monospace}#status{min-height:1.6em;color:#e8d295}summary{color:#d3fb87}details{margin:20px 0}footer{justify-content:flex-start}#story{max-width:62ch}
 [hidden]{display:none!important}@media(max-width:670px){#rows{grid-template-columns:1fr}article{display:grid;grid-template-columns:1fr 1fr;gap:10px}article h2,article label:last-child{grid-column:1/-1}article button{align-self:end}.tools{gap:10px}main{padding-top:5px}}@media print{body{background:white;color:black}p,small,#status{color:black}nav,footer,.tools,button,details,#view,#seek{display:none!important}input,select{background:white}}
-</style></head>
+</style><meta property="og:image" content="https://aiswaplab.com/guides/illustrations/guides--identities-switch-at-crossing-cdfcef44.webp">
+<meta property="og:image:alt" content="AISwapLab illustration for checking two people who trade sides">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:url" content="https://2017303100.github.io/two-person-crop-checker/crossing.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
 <body><main><nav><b>AISwapLab / Shot planning</b><a href="./">Check the crop</a></nav>
 <h1>Who’s on the left after the crossing?</h1>
 <p>Follow a role through the shot. A starts on the left, passes behind B and finishes on the right in this example. Scrub the diagram or load a video you have permission to edit.</p>
@@ -29,10 +35,10 @@
 <p>Pause at each moment and use the matching button. Add a cue like “A raises a hand” or “B takes the microphone”. The diagram shows one example. This sheet does not identify anyone automatically.</p>
 <div id="rows"></div>
 <div id="status" role="status"></div>
-<div class="tools"><button id="save" class="primary">Save role sheet (.txt)</button><a href="https://aiswaplab.com/guides/how-do-i-mark-two-dancers-who-trade-places-before-a-body-swap?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=crossing">How to select the right dancer ↗</a></div></section>
+<div class="tools"><button id="save" class="primary">Save role sheet (.txt)</button><a href="https://aiswaplab.com/guides/how-do-i-mark-two-dancers-who-trade-places-before-a-body-swap?utm_source=directory&amp;utm_medium=github_pages&amp;utm_campaign=studio2&amp;utm_content=crossing">How to select the right dancer ↗</a></div></section>
 <details><summary>What if one person disappears behind the other?</summary><p>Write “hidden” at the overlap. Pause just before and after the pass. If you cannot tell who came out on the other side, try a wider angle or a shorter cut. Do not fill in a guess just to finish the sheet.</p></details>
 <details lang="zh-CN"><summary>两人换位后，怎样避免把角色认反？</summary><p>先认动作，再记位置。打开本地视频，在换位前、交叉时、分开后分别暂停，点击对应的记录按钮。用动作标记人物，比如“A 举右手，B 接过麦克风”。交叉时看不清就选择 Unsure，分开后再次确认。导出的文本只包含时间、位置和备注，不含视频或文件名。</p></details>
-<footer><a href="./compare.html">Compare before and after</a><a href="https://aiswaplab.com/multiple-person-video-swap?utm_source=github&amp;utm_medium=tool&amp;utm_campaign=crossing">See multi-person replacement ↗</a></footer></main>
+<footer><a href="./compare.html">Compare before and after</a><a href="https://aiswaplab.com/multiple-person-video-swap?utm_source=directory&amp;utm_medium=github_pages&amp;utm_campaign=studio2&amp;utm_content=crossing">See multi-person replacement ↗</a><a href="finder.html#overlap">Check an overlap</a></footer></main>
 <script>
 const $=x=>document.getElementById(x),vid=document.querySelector('video'),svg=document.querySelector('svg'),seek=$('seek'),times=[],cues=[],roles=[],labels=['Before','Crossing','After'];
 let src='',local=false;
